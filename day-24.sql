@@ -18,9 +18,17 @@
 
 -- My Solution:
 
-SELECT user_id, user_type, AVG(goal_count) OVER (PARTITION BY user_type)
-FROM(
-SELECT user_id, COUNT(goal_id) goal_count, user_type
-FROM user_goals
-WHERE goal_status = 'Completed'
-GROUP BY user_id, user_type)
+SELECT
+  user_type, 
+  AVG(goal_count)
+FROM
+(SELECT 
+  user_id, 
+  COUNT(goal_id) goal_count, user_type
+FROM 
+  user_goals
+WHERE 
+  goal_status = 'Completed'
+GROUP BY 
+  user_id, user_type)
+GROUP BY user_type
